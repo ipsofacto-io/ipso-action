@@ -183,6 +183,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      actions: read # the evidence download lists artifacts from this run
       security-events: write
       id-token: write # the upload step asks GitHub for a token, for an audience no server accepts
     env:
@@ -294,10 +295,22 @@ jobs:
             exit 1
           fi
       - name: Download the evidence of the failing run
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ${{ steps.failing.outputs.evidence-name }}
-          path: downloaded
+        env:
+          EVIDENCE_NAME: ${{ steps.failing.outputs.evidence-name }}
+        run: |
+          set -euo pipefail
+          # The upload can finish before the artifact is listed for this run.
+          rm -rf downloaded
+          for attempt in 1 2 3 4 5 6; do
+            if gh run download "${GITHUB_RUN_ID}" --repo "${GITHUB_REPOSITORY}" --name "${EVIDENCE_NAME}" --dir downloaded; then
+              exit 0
+            fi
+            echo "evidence artifact is not ready (attempt ${attempt})" >&2
+            rm -rf downloaded
+            sleep $((attempt * 3))
+          done
+          echo "could not download ${EVIDENCE_NAME}" >&2
+          exit 1
       - name: Compare the evidence with the files the check wrote
         env:
           SARIF: ${{ steps.failing.outputs.sarif }}
