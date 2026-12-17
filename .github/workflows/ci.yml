@@ -297,6 +297,7 @@ jobs:
       - name: Download the evidence of the failing run
         env:
           EVIDENCE_NAME: ${{ steps.failing.outputs.evidence-name }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           # The upload can finish before the artifact is listed for this run.
