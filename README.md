@@ -4,7 +4,7 @@
 
 GitHub Action that runs [ipso](https://github.com/ipsofacto-io/ipso) engineering decision checks in CI, uploads SARIF alerts to GitHub Code Scanning, stores verdict evidence as a workflow artifact, and optionally uploads verdict reports to an ipso control plane.
 
-> Status: tested on every pull request and listed on GitHub Marketplace (from v0.1.0). Installs and verifies `ipso` v0.4.0 by default. Always pin this action to a full commit SHA.
+> Status: tested on every pull request and listed on GitHub Marketplace (from v0.1.0). Installs and verifies `ipso` v0.8.0 by default. Always pin this action to a full commit SHA.
 
 ## Quick start
 
@@ -57,7 +57,7 @@ jobs:
 | `args` | No | | Whitespace-separated arguments passed to the check command (no shell expansion, so paths cannot contain spaces; `--report`, `--sarif`, `--env`, and `--input` are rejected here) |
 | `env` | No | | Environment name passed as `--env` |
 | `input` | No | | Named input passed as `--input` (not supported by `ci`) |
-| `version` | No | `0.4.0` | `ipso` release version to install (without a leading `v`) |
+| `version` | No | `0.8.0` | `ipso` release version to install (without a leading `v`) |
 | `cli-path` | No | | Path to a pre-installed `ipso` binary on the runner (skips download and attestation verification) |
 | `upload-sarif` | No | `true` | Set to `false` in private repositories without GitHub Code Scanning |
 | `server-url` | No | | Base HTTPS URL of an ipso control plane (for example `https://ipso.example.com`); must be paired with `server-audience` ([details](#upload-to-an-ipso-control-plane)) |
@@ -124,7 +124,7 @@ Note: the runner console log still prints resource addresses and engine messages
 - **Base tools (pre-installed on GitHub-hosted runners):** `bash`, `curl`, `gh` CLI, and `jq` (when uploading to a control plane).
 - **Check engines:** This action does not install third-party scanners or engines.
   - `plan`, `ci`, `checkov`, `pulumi`, `cloudformation`, and `arm` need no extra binaries.
-  - `snyk`, `wiz`, `sonarqube`, and `dependabot` read an evidence file generated earlier in the job. Because the default `ipso` `0.4.0` release predates these commands, set `version` or `cli-path` to a newer build.
+  - `snyk`, `wiz`, `sonarqube`, and `dependabot` read an evidence file generated earlier in the job.
   - All other commands require their pinned engine binary on `PATH` (see the [ipso README](https://github.com/ipsofacto-io/ipso#commands)).
 
 ## How the CLI binary is verified
