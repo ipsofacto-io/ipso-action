@@ -35,6 +35,9 @@ jobs:
           echo "${tmp}" >> "$GITHUB_PATH"
       - run: actionlint
       - run: shellcheck scripts/*.sh tests/verdict-server/*.sh
+      # GitHub lists a release on the Marketplace only when the description has fewer than 125 characters.
+      - name: Check the length of the description
+        run: test "$(yq '.description | length' action.yml)" -lt 125
 
   install:
     name: ci / install (${{ matrix.os }})

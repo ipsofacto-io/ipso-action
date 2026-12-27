@@ -1,5 +1,5 @@
 name: ipso decision check
-description: Run an ipso decision check, upload its SARIF to code scanning, keep its evidence as an artifact, and optionally send its verdict report to an ipso control plane.
+description: Run an ipso decision check, upload SARIF and evidence, and optionally send the verdict report to an ipso control plane.
 author: ipsofacto-io
 
 branding:
